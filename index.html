@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Age Predictor AI</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+    .wrapper { width: 100%; max-width: 400px; }
+    .header { text-align: center; margin-bottom: 2rem; }
+    .icon-box {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: #EEEDFE; display: flex; align-items: center;
+      justify-content: center; margin: 0 auto 1rem;
+    }
+    .icon-box i { font-size: 28px; color: #534AB7; }
+    h1 { font-size: 20px; font-weight: 500; color: #1a1a1a; margin-bottom: 6px; }
+    .subtitle { font-size: 13px; color: #666; }
+    .card {
+      background: white; border: 1px solid #e8e8e4;
+      border-radius: 12px; padding: 1.5rem;
+    }
+    label { display: block; font-size: 13px; font-weight: 500; color: #555; margin-bottom: 8px; }
+    .input-wrap { position: relative; margin-bottom: 1.25rem; }
+    .input-wrap i {
+      position: absolute; left: 12px; top: 50%;
+      transform: translateY(-50%); font-size: 16px; color: #aaa;
+    }
+    input[type="number"] {
+      width: 100%; padding: 10px 12px 10px 38px;
+      font-size: 14px; border: 1px solid #ddd;
+      border-radius: 8px; background: #fafaf8;
+      color: #1a1a1a; outline: none;
+    }
+    input[type="number"]:focus { border-color: #534AB7; }
+    .stages { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 1.25rem; }
+    .stage { border-radius: 8px; padding: 10px 12px; }
+    .stage .stage-label { font-size: 11px; margin-bottom: 2px; }
+    .stage .stage-range { font-size: 12px; font-weight: 500; }
+    .s-child { background: #EEEDFE; }
+    .s-child .stage-label { color: #534AB7; }
+    .s-child .stage-range { color: #3C3489; }
+    .s-teen { background: #E1F5EE; }
+    .s-teen .stage-label { color: #0F6E56; }
+    .s-teen .stage-range { color: #085041; }
+    .s-adult { background: #E6F1FB; }
+    .s-adult .stage-label { color: #185FA5; }
+    .s-adult .stage-range { color: #0C447C; }
+    .s-senior { background: #FAEEDA; }
+    .s-senior .stage-label { color: #854F0B; }
+    .s-senior .stage-range { color: #633806; }
+    button {
+      width: 100%; padding: 11px; background: #534AB7;
+      color: #EEEDFE; border: none; border-radius: 8px;
+      font-size: 14px; font-weight: 500; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    button:hover { background: #3C3489; }
+    .powered {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; margin-top: 1.25rem; flex-wrap: wrap;
+    }
+    .powered span { font-size: 11px; color: #aaa; }
+    .badge {
+      font-size: 11px; padding: 3px 10px; border-radius: 20px;
+      background: #f1efe8; border: 1px solid #e0ddd4; color: #666;
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header">
+    <div class="icon-box"><i class="ti ti-brain"></i></div>
+    <h1>Age predictor</h1>
+    <p class="subtitle">Enter an age to predict the life stage category</p>
+  </div>
+
+  <div class="card">
+    <form action="/predict" method="post">
+      <label for="age">Age</label>
+      <div class="input-wrap">
+        <i class="ti ti-user"></i>
+        <input type="number" id="age" name="age" placeholder="Enter age (1–120)" min="1" max="120" required>
+      </div>
+
+      <div class="stages">
+        <div class="stage s-child">
+          <div class="stage-label">Child</div>
+          <div class="stage-range">0 – 12 yrs</div>
+        </div>
+        <div class="stage s-teen">
+          <div class="stage-label">Teen</div>
+          <div class="stage-range">13 – 17 yrs</div>
+        </div>
+        <div class="stage s-adult">
+          <div class="stage-label">Adult</div>
+          <div class="stage-range">18 – 59 yrs</div>
+        </div>
+        <div class="stage s-senior">
+          <div class="stage-label">Senior</div>
+          <div class="stage-range">60+ yrs</div>
+        </div>
+      </div>
+
+      <button type="submit">
+        <i class="ti ti-sparkles"></i>
+        Predict category
+      </button>
+    </form>
+  </div>
+
+  <div class="powered">
+    <span>Powered by</span>
+    <span class="badge">Python</span>
+    <span class="badge">Flask</span>
+    <span class="badge">ML</span>
+    <span class="badge">Docker</span>
+  </div>
+</div>
+</body>
+</html>
